@@ -121,7 +121,7 @@ First build the command-line executable in the repository root:
 make -j class
 ```
 
-The four subdirectories of `DataGenerator/` produce the background, transfer-function, CMB, lensing, and ISW outputs required by the notebooks. Generate the $\Lambda$CDM reference curves and the CCDE parameter grids from the repository root with:
+The generators in `DataGenerator/` produce the background, transfer-function, CMB, lensing, and ISW outputs required by the notebooks. Generate the $\Lambda$CDM reference curves and the CCDE parameter grids from the repository root with:
 
 ```bash
 (cd DataGenerator/transfer_functions/LCDM && ./run_single.sh)
@@ -143,7 +143,25 @@ cd Notebooks4Figs
 jupyter lab
 ```
 
-Each notebook reads the relevant outputs directly from `../DataGenerator/` and writes publication-ready PDFs to `Notebooks4Figs/Figs/`. The observational inputs used for the expansion-history and CMB comparisons are included in `Notebooks4Figs/Data/`.
+The notebooks for these grids read the outputs from `../DataGenerator/`. Figures are saved to `Notebooks4Figs/Figs/`. The observational inputs used for the expansion-history and CMB comparisons are included in `Notebooks4Figs/Data/`.
+
+### Initial-condition comparison (Fig. 1)
+
+After building `class`, run the two sweeps from the repository root.
+
+```bash
+bash DataGenerator/phase_space/run_phase_space.sh
+bash DataGenerator/phase_space/run_phase_space_tt.sh
+```
+
+The first script writes the background trajectories to
+`output/phase_space_negative_alpha/`. The second writes the TT spectra and
+recombination logs to `output/phase_space_tt_negative_alpha/`.
+
+Open [CCDE_phase_space.ipynb](Notebooks4Figs/CCDE_phase_space.ipynb) and
+[CCDE_TT_residuals.ipynb](Notebooks4Figs/CCDE_TT_residuals.ipynb) in Jupyter.
+Both notebooks use LaTeX for figure labels and save their PDFs to
+`Notebooks4Figs/Figs/`.
 
 ## Citation
 
